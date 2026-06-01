@@ -1,0 +1,59 @@
+[
+  {
+    "rhythmic": "失调名",
+    "author": "左誉",
+    "paragraphs": [
+      "一段离愁堪画处，横风斜雨摇衰柳。"
+    ]
+  },
+  {
+    "rhythmic": "失调名",
+    "author": "左誉",
+    "paragraphs": [
+      "帷云剪水，滴粉搓酥。"
+    ]
+  },
+  {
+    "rhythmic": "失调名",
+    "author": "左誉",
+    "paragraphs": [
+      "无所事，盈盈秋水，淡淡春山。"
+    ]
+  },
+  {
+    "type": "ci",
+    "rhythmic": "失调名",
+    "author": "左誉",
+    "paragraphs": [
+      "一段离愁堪画处，横风斜雨摇衰柳。"
+    ],
+    "rhythmic_rank": 1,
+    "author_rank": 999,
+    "rhythmic_count": 3,
+    "author_count": 3
+  },
+  {
+    "type": "ci",
+    "rhythmic": "失调名",
+    "author": "左誉",
+    "paragraphs": [
+      "帷云剪水，滴粉搓酥。"
+    ],
+    "rhythmic_rank": 1,
+    "author_rank": 999,
+    "rhythmic_count": 3,
+    "author_count": 3
+  },
+  {
+    "type": "ci",
+    "rhythmic": "失调名",
+    "author": "左誉",
+    "paragraphs": [
+      "无所事，盈盈秋水，淡淡春山。"
+    ],
+    "rhythmic_rank": 1,
+    "author_rank": 999,
+    "rhythmic_count": 3,
+    "author_count": 3
+  }
+]

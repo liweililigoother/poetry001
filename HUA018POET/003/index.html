@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋词雅集 - 现代古诗词交互鉴赏平台</title>
+    <meta name="description" content="沉浸式宋词鉴赏，融合现代 UI 设计与传统山水意境。支持全文搜索、作者分类、词牌检索及动态交互展示。">
+    <meta name="keywords" content="宋词, 诗词鉴赏, 山水画, YouTube风格, 古代文学, 交互设计">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+</head>
+<body class="overflow-hidden bg-transparent">
+    <!-- 加载遮罩层 -->
+    <div id="loading-overlay" class="fixed inset-0 z-[100] bg-[#f4f0e6] flex flex-col items-center justify-center transition-all duration-700">
+        <!-- 宣纸水印和水墨加载动效 -->
+        <div class="relative w-32 h-32 mb-8 flex items-center justify-center select-none">
+            <div class="ink-splash-loader absolute"></div>
+            <div class="text-3xl font-serif text-[#b83b30] border-2 border-[#b83b30] px-3 py-1 rounded bg-[#fbf9f5] z-10 shadow-sm rotate-[-5deg] font-bold">雅</div>
+        </div>
+        <h2 class="text-2xl font-serif tracking-widest text-[#1c1c1c] animate-pulse">正在唤醒大宋雅韵...</h2>
+        <p id="loading-tip" class="mt-4 text-[#555555] text-sm font-light">精心打磨每一帧山水意境</p>
+    </div>
+    <!-- 顶部导航栏 -->
+    <nav class="flex justify-between items-center px-6 py-3 sticky top-0 bg-[#f4f0e6]/80 backdrop-blur-md z-50 border-b border-[rgba(90,140,140,0.15)] text-[#1c1c1c]">
+        <div class="flex items-center gap-4">
+            <button id="menu-toggle" class="p-2 hover:bg-[rgba(90,140,140,0.1)] rounded-full transition-colors text-xl">☰</button>
+            <div class="font-bold text-2xl tracking-tighter flex items-center gap-2">
+                <span class="text-[#5a8c8c]">◈</span>
+                <span class="font-serif tracking-wider font-bold">诗词山水</span>
+            </div>
+        </div>
+        
+        <div class="flex-1 max-w-2xl px-8">
+            <div class="relative flex">
+                <input type="text" id="search-input" placeholder="搜索词牌、作者或诗句..." 
+                    class="w-full bg-[#fbf9f5] border border-[rgba(90,140,140,0.2)] rounded-l-full px-5 py-2.5 focus:outline-none focus:border-[#5a8c8c] focus:ring-1 focus:ring-[#5a8c8c] transition-all text-sm text-[#1c1c1c]">
+                <button id="search-btn" class="bg-[#fbf9f5]/50 border border-l-0 border-[rgba(90,140,140,0.2)] px-6 py-2.5 rounded-r-full hover:bg-[rgba(90,140,140,0.08)] transition-colors cursor-pointer text-[#1c1c1c]">
+                    <span class="opacity-70">🔍</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <span class="cursor-pointer opacity-70 hover:opacity-100 transition-opacity">🔔</span>
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#5a8c8c] to-[#b83b30] cursor-pointer"></div>
+        </div>
+    </nav>
+
+    <div class="flex h-[calc(100vh-64px)] text-[#1c1c1c]">
+        <!-- 侧边栏 -->
+        <aside id="sidebar" class="w-64 flex-shrink-0 p-3 overflow-y-auto border-r border-[rgba(90,140,140,0.15)] transition-all duration-300 bg-transparent">
+            <div class="space-y-1 mb-6">
+                <div class="nav-item active" data-view="home">
+                    <span class="w-6 text-center">🏠</span> 首页
+                </div>
+                <div class="nav-item" data-view="recent">
+                    <span class="w-6 text-center">🕒</span> 最近
+                </div>
+            </div>
+            
+            <div class="px-4 py-2 text-xs font-bold text-[#555555] uppercase tracking-widest">分类</div>
+            <div class="space-y-1 mt-2">
+                <div class="nav-item" data-view="rhythmics">
+                    <span class="w-6 text-center">📜</span> 词牌名
+                </div>
+                <div class="nav-item" data-view="authors">
+                    <span class="w-6 text-center">✍</span> 作者
+                </div>
+                <div class="nav-item" data-view="authors2">
+                    <span class="w-6 text-center">✍</span> 唐宋八大家
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto bg-transparent relative custom-scrollbar pr-6">
+            <!-- 分类标签栏 -->
+            <div id="category-chips" class="sticky top-0 bg-[#f4f0e6] z-40 p-4 flex gap-3 overflow-x-auto no-scrollbar mask-fade">
+                <!-- 动态填充 -->
+            </div>
+
+            <!-- 首页英雄横幅 -->
+            <div id="home-hero" class="hidden relative mx-6 mt-4 mb-8 rounded-2xl overflow-hidden shadow-sm" style="height: 280px;">
+                <div id="hero-bg" class="absolute inset-0 bg-cover bg-center scale-110"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#f4f0e6]/95 via-[#f4f0e6]/75 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#f4f0e6] via-transparent to-transparent"></div>
+                <div class="relative z-10 h-full flex flex-col justify-center px-12">
+                    <span class="text-xs text-[#5a8c8c] tracking-[0.3em] uppercase mb-3 font-bold">— 每日一词 —</span>
+                    <p id="hero-quote" class="text-3xl md:text-4xl lg:text-5xl font-serif leading-relaxed text-[#1c1c1c] drop-shadow-sm font-bold"></p>
+                    <p id="hero-attribution" class="mt-4 text-lg text-[#555555] font-serif"></p>
+                    <button id="hero-detail-btn" class="mt-6 px-5 py-2 bg-[#fbf9f5] hover:bg-[rgba(90,140,140,0.1)] text-[#1c1c1c] rounded-full border border-[rgba(90,140,140,0.2)] text-sm transition-all backdrop-blur-md w-fit font-bold shadow-sm">详</button>
+                </div>
+            </div>
+
+            <!-- 名家推荐 -->
+            <div id="featured-authors" class="hidden px-6 mb-8">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-1 h-6 bg-[#b83b30] rounded-full"></div>
+                    <h2 class="text-lg font-bold tracking-wide text-[#1c1c1c]">名家推荐</h2>
+                </div>
+                <div id="featured-authors-grid">
+                    <!-- 动态填充 -->
+                </div>
+            </div>
+
+            <!-- 列表容器 -->
+            <div id="content-grid" class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
+                <!-- 动态填充 -->
+            </div>
+            
+            <!-- 分类列表专用加载按钮 -->
+            <div id="category-load-more-container" class="hidden flex justify-center py-8">
+                <button id="category-load-more-btn" class="px-8 py-3 bg-[#fbf9f5] hover:bg-[rgba(90,140,140,0.1)] text-[#1c1c1c] rounded-full text-sm font-bold transition-all border border-[rgba(90,140,140,0.2)] shadow-sm">
+                    加载更多
+                </button>
+            </div>
+            
+            <!-- 加载更多 -->
+            <div id="load-more-trigger" class="h-20 flex items-center justify-center py-8 opacity-0">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-[#5a8c8c]"></div>
+            </div>
+            <div id="no-more-msg" class="hidden text-center py-12 text-[#555555] font-serif italic">
+                “完了，没了，此中真意，已在山水。”
+            </div>
+        </main>
+    </div>
+
+    <!-- 详情全屏弹出层 -->
+    <div id="detail-overlay" class="fixed inset-0 z-[100] bg-[rgba(28,24,20,0.75)] backdrop-blur-md hidden overflow-hidden transition-all duration-500">
+        <div id="detail-bg" class="absolute inset-0 bg-cover bg-center transition-all duration-1000 scale-110 blur-md brightness-50 opacity-30"></div>
+        
+        <button id="close-detail" class="absolute top-8 right-8 z-[110] px-5 py-2.5 rounded-full bg-[#fbf9f5] hover:bg-[rgba(90,140,140,0.15)] text-[#1c1c1c] border border-[rgba(90,140,140,0.25)] transition-all backdrop-blur-md font-bold shadow-md cursor-pointer">
+            ✕ 关闭
+        </button>
+
+        <div id="detail-content" class="relative z-[105] h-full flex flex-col items-center justify-center">
+            <div class="scroll-container">
+                <!-- 横排古籍排版区域 -->
+                <div id="poem-stage" class="poetry-horizontal-layout">
+                    <h1 id="poem-title" class="font-serif"></h1>
+                    <span id="poem-author" class="poem-author-tag font-serif"></span>
+                    <div id="poem-paragraphs" class="poem-paragraphs-box font-serif">
+                        <!-- 动态内容 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 全景山水切换按钮 -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-[110] flex gap-4 text-[#1c1c1c]">
+             <button id="prev-poem" class="px-6 py-2 bg-[#fbf9f5] hover:bg-[rgba(90,140,140,0.1)] rounded-full backdrop-blur-md border border-[rgba(90,140,140,0.2)] transition-all shadow-sm cursor-pointer">上首</button>
+             <button id="lucky-poem" class="px-6 py-2 bg-[#b83b30]/10 hover:bg-[#b83b30]/35 text-[#b83b30] rounded-full backdrop-blur-md border border-[#b83b30]/30 transition-all font-bold shadow-sm cursor-pointer">运气</button>
+             <button id="next-poem" class="px-6 py-2 bg-[#fbf9f5] hover:bg-[rgba(90,140,140,0.1)] rounded-full backdrop-blur-md border border-[rgba(90,140,140,0.2)] transition-all shadow-sm cursor-pointer">下首</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

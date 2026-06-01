@@ -1,0 +1,562 @@
+:root {
+    --ru-sky: #5a8c8c;           /* 汝窑天青色 */
+    --ru-sky-light: rgba(90, 140, 140, 0.1);
+    --cinnabar: #b83b30;         /* 朱砂红 */
+    --ink-dark: #1c1c1c;         /* 墨黑色 */
+    --ink-muted: #555555;        /* 水墨灰 */
+    --rice-paper: #f4f0e6;       /* 宣纸微黄底色 */
+    --rice-paper-light: #fbf9f5;  /* 宣纸卡片高亮色 */
+    --sidebar-hover: rgba(90, 140, 140, 0.08);
+    --border-color: rgba(90, 140, 140, 0.15);
+}
+
+body {
+    background-color: var(--rice-paper);
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4) 0%, rgba(0,0,0,0.02) 100%),
+        url("data:image/svg+xml;utf8,<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><filter id='paperNoise'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/></filter><filter id='blur'><feGaussianBlur stdDeviation='1.5'/></filter><rect width='100%' height='100%' filter='url(%23paperNoise)' fill='none'/><circle cx='50' cy='80' r='1.5' fill='%23000' opacity='0.12' filter='url(%23blur)'/><circle cx='280' cy='120' r='2.5' fill='%23000' opacity='0.08' filter='url(%23blur)'/><circle cx='150' cy='310' r='1' fill='%23000' opacity='0.15' filter='url(%23blur)'/><circle cx='340' cy='260' r='2' fill='%23000' opacity='0.1' filter='url(%23blur)'/><path d='M30,220 Q32,225 35,222' stroke='%23000' stroke-width='0.5' fill='none' opacity='0.15' filter='url(%23blur)'/><path d='M210,50 Q213,48 211,53' stroke='%23000' stroke-width='0.5' fill='none' opacity='0.15' filter='url(%23blur)'/></svg>");
+    color: var(--ink-dark);
+    font-family: 'Noto Serif SC', serif;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, transparent 0%, rgba(90, 140, 140, 0.2) 50%, transparent 100%);
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, transparent 0%, rgba(90, 140, 140, 0.4) 50%, transparent 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    border: 1px solid transparent;
+}
+
+.nav-item:hover {
+    background: var(--sidebar-hover);
+    color: var(--ru-sky);
+    border-color: var(--border-color);
+}
+
+.nav-item.active {
+    background: var(--ru-sky-light);
+    color: var(--ru-sky);
+    font-weight: bold;
+    border-color: var(--border-color);
+    box-shadow: inset 3px 0 0 var(--ru-sky);
+}
+
+.mask-fade {
+    mask-image: linear-gradient(to right, black 85%, transparent 100%);
+}
+
+.video-card {
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.3s;
+    background: var(--rice-paper-light);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(90, 140, 140, 0.12);
+    border-color: var(--ru-sky);
+}
+
+.video-card .thumbnail {
+    aspect-ratio: 16 / 9;
+    background-color: rgba(90, 140, 140, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.video-card .thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+    mix-blend-mode: multiply; /* 使得山水画能够和宣纸背景更好地融合 */
+    opacity: 0.9;
+}
+
+.video-card:hover .thumbnail img {
+    transform: scale(1.05);
+    opacity: 1;
+}
+
+.chip {
+    background: var(--rice-paper-light);
+    color: var(--ink-muted);
+    border: 1px solid var(--border-color);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chip:hover {
+    background: var(--sidebar-hover);
+    color: var(--ru-sky);
+}
+
+.chip.active {
+    background: var(--ru-sky);
+    color: white;
+    border-color: var(--ru-sky);
+    box-shadow: 0 4px 10px rgba(90, 140, 140, 0.3);
+}
+
+/* 加载遮罩淡出 */
+#loading-overlay.opacity-0 {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* PPT 风格动画 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-ppt {
+    animation: fadeInUp 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* 文字渐次出现 */
+.poem-line {
+    opacity: 0;
+}
+
+.poem-line.visible {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* 书法字体应用 */
+.font-shufa {
+    font-family: 'Zhi Mang Xing', cursive;
+}
+
+#detail-overlay.active {
+    display: block;
+}
+
+#detail-overlay.active #poem-stage {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 分类列表项 (词牌名、作者) */
+.category-grid-item {
+    background: var(--rice-paper-light);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--ru-sky);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.category-grid-item:hover {
+    background: var(--sidebar-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(90, 140, 140, 0.1);
+    border-color: var(--ru-sky);
+    color: var(--cinnabar);
+}
+
+/* 作者卡片样式 */
+.author-card {
+    padding: 15px;
+}
+
+.author-portrait-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(90, 140, 140, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.author-portrait {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    opacity: 0.9;
+}
+
+.author-initial {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--ru-sky);
+}
+
+.author-portrait-wrapper.no-portrait .author-initial {
+    display: block;
+}
+
+.author-portrait-wrapper:not(.no-portrait) .author-initial {
+    display: none;
+}
+
+.author-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.grid-cols-4-fixed {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+/* 详情页画卷与竖排滚动条样式 */
+#poem-stage::-webkit-scrollbar {
+    height: 10px; /* 横向滚动条 */
+    width: 10px;
+}
+
+#poem-stage::-webkit-scrollbar-track {
+    background: rgba(90, 140, 140, 0.03);
+    border-radius: 4px;
+}
+
+#poem-stage::-webkit-scrollbar-thumb {
+    background: rgba(90, 140, 140, 0.15);
+    border-radius: 4px;
+}
+
+#poem-stage::-webkit-scrollbar-thumb:hover {
+    background: rgba(90, 140, 140, 0.3);
+}
+
+/* 首页英雄横幅 */
+#home-hero {
+    transition: opacity 0.6s ease;
+    border: 1px solid var(--border-color);
+}
+
+#home-hero.hidden {
+    display: none;
+}
+
+/* 名家推荐网格 - 一行四位 */
+#featured-authors-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* 名家推荐卡片 */
+.featured-author-card {
+    padding: 24px 12px;
+    background: var(--rice-paper-light);
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.featured-author-card:hover {
+    background: var(--sidebar-hover);
+    transform: translateY(-6px);
+    border-color: var(--ru-sky);
+    box-shadow: 0 10px 25px rgba(90, 140, 140, 0.12);
+}
+
+.featured-author-card .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(90, 140, 140, 0.05);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.featured-author-card .avatar {
+    position: relative;
+}
+
+.featured-author-card .avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    mix-blend-mode: multiply;
+    opacity: 0.95;
+}
+
+.featured-author-card .avatar .initial {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--ru-sky);
+    font-family: 'Noto Serif SC', serif;
+}
+
+.featured-author-card .name {
+    font-size: 1.05rem;
+    font-weight: bold;
+    font-family: 'Noto Serif SC', serif;
+    color: var(--ink-dark);
+}
+
+.featured-author-card .count {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+}
+
+/* 中式画卷展开容器 */
+.scroll-container {
+    position: relative;
+    background-color: var(--rice-paper-light);
+    border: 1.5px solid var(--ru-sky);
+    border-radius: 4px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15), inset 0 0 35px rgba(90, 140, 140, 0.08);
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column; /* 纵向堆叠标题与正文 */
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 750px;
+    max-height: 80vh; /* 限制大屏幕高度，防止溢出视口 */
+    overflow: hidden;
+    transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.8s;
+    transform: scaleX(0.01);
+    transform-origin: center;
+    opacity: 0;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4) 0%, rgba(0,0,0,0.01) 100%),
+        url("data:image/svg+xml;utf8,<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><filter id='paperNoise'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/></filter><filter id='blur'><feGaussianBlur stdDeviation='1.5'/></filter><rect width='100%' height='100%' filter='url(%23paperNoise)' fill='none'/><circle cx='80' cy='60' r='1.2' fill='%23000' opacity='0.1' filter='url(%23blur)'/><circle cx='300' cy='180' r='2' fill='%23000' opacity='0.08' filter='url(%23blur)'/><circle cx='180' cy='320' r='1.5' fill='%23000' opacity='0.12' filter='url(%23blur)'/></svg>");
+}
+
+#detail-overlay.active .scroll-container {
+    transform: scaleX(1);
+    opacity: 1;
+}
+
+/* 左右两侧木质卷轴 */
+.scroll-container::before, .scroll-container::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    width: 14px;
+    background: linear-gradient(to right, #6d4122, #b8864c, #6d4122); /* 仿酸枝木卷轴质感 */
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.25), -2px 0 6px rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    z-index: 10;
+}
+.scroll-container::before { left: -7px; }
+.scroll-container::after { right: -7px; }
+
+/* 古风自上而下横排排版 */
+.poetry-horizontal-layout {
+    writing-mode: horizontal-tb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-height: 58vh; /* 限制内部文字容器高度 */
+    overflow-y: auto; /* 允许超出时在画卷内上下滚动 */
+    padding: 10px 20px 25px 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.6s; /* 画卷展开大半后显现文字 */
+}
+
+#detail-overlay.active .poetry-horizontal-layout {
+    opacity: 1;
+}
+
+/* 详情内置古雅细滚动条 */
+.poetry-horizontal-layout::-webkit-scrollbar {
+    width: 6px;
+}
+.poetry-horizontal-layout::-webkit-scrollbar-thumb {
+    background-color: rgba(90, 140, 140, 0.2);
+    border-radius: 3px;
+}
+.poetry-horizontal-layout::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(90, 140, 140, 0.35);
+}
+
+.poetry-horizontal-layout h1 {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--cinnabar); /* 朱砂红标题 */
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    text-align: center;
+    border-bottom: 2px solid var(--cinnabar);
+    padding-bottom: 8px;
+    width: fit-content;
+    max-width: 90%;
+}
+
+.poetry-horizontal-layout .poem-author-tag {
+    font-size: 1.1rem;
+    color: var(--ru-sky); /* 天青色作者 */
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+    padding: 4px 14px;
+    background: rgba(90, 140, 140, 0.04);
+    border-radius: 4px;
+    display: inline-block;
+    text-align: center;
+}
+
+.poetry-horizontal-layout .poem-paragraphs-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    align-items: center;
+}
+
+.poetry-horizontal-layout .poem-line {
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+    color: var(--ink-dark);
+    border-bottom: 1px dashed rgba(90, 140, 140, 0.16); /* 横格信笺虚线底边 */
+    padding-bottom: 8px;
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.poetry-horizontal-layout .poem-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s;
+}
+
+/* 页面过渡动画 */
+@keyframes contentFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-enter {
+    animation: contentFadeIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* 卡片交错入场 */
+.card-stagger > .video-card {
+    opacity: 0;
+    animation: contentFadeIn 0.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.card-stagger > .video-card:nth-child(1) { animation-delay: 0.05s; }
+.card-stagger > .video-card:nth-child(2) { animation-delay: 0.1s; }
+.card-stagger > .video-card:nth-child(3) { animation-delay: 0.15s; }
+.card-stagger > .video-card:nth-child(4) { animation-delay: 0.2s; }
+.card-stagger > .video-card:nth-child(5) { animation-delay: 0.25s; }
+.card-stagger > .video-card:nth-child(6) { animation-delay: 0.3s; }
+.card-stagger > .video-card:nth-child(7) { animation-delay: 0.35s; }
+.card-stagger > .video-card:nth-child(8) { animation-delay: 0.4s; }
+
+/* 水墨呼吸加载动画 */
+.ink-splash-loader {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(28, 28, 28, 0.75) 0%, transparent 70%);
+    filter: blur(6px);
+    animation: inkPulse 2s infinite ease-in-out;
+}
+
+@keyframes inkPulse {
+    0%, 100% {
+        transform: scale(0.7);
+        opacity: 0.15;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 0.85;
+    }
+}
+
+/* 针对矮屏幕台式机或笔记本的自适应溢出保护 */
+@media (max-height: 720px) {
+    .scroll-container {
+        max-height: 70vh;
+        padding: 30px 45px;
+    }
+    .poetry-horizontal-layout {
+        max-height: 48vh;
+    }
+    .poetry-horizontal-layout h1 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+    .poetry-horizontal-layout .poem-line {
+        font-size: 1.15rem;
+        padding-bottom: 6px;
+    }
+}

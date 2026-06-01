@@ -1,0 +1,40 @@
+[
+  {
+    "type": "ci",
+    "rhythmic": "望江南・忆江南",
+    "author": "董",
+    "paragraphs": [
+      "缥缈烟中渔父桨，坡陀山上使君衙。"
+    ],
+    "rhythmic_rank": 30,
+    "author_rank": 999,
+    "rhythmic_count": 183,
+    "author_count": 2
+  },
+  {
+    "type": "ci",
+    "rhythmic": "望江南・忆江南",
+    "author": "董",
+    "paragraphs": [
+      "六月凉窗凉衽袖，二苏辞翰照青冥。"
+    ],
+    "rhythmic_rank": 30,
+    "author_rank": 999,
+    "rhythmic_count": 183,
+    "author_count": 2
+  },
+  {
+    "rhythmic": "望江南",
+    "author": "董",
+    "paragraphs": [
+      "六月凉窗凉衽袖，二苏辞翰照青冥。"
+    ]
+  },
+  {
+    "rhythmic": "望江南",
+    "author": "董",
+    "paragraphs": [
+      "缥缈烟中渔父桨，坡陀山上使君衙。"
+    ]
+  }
+]
